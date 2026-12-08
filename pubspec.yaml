@@ -1,0 +1,33 @@
+name: rota_kamp
+description: "Rota Kamp — Kamp ve Doğa Ekipmanları Mini Kataloğu (Flutter temel eğitim projesi)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/urunler.json
+    - assets/images/banner_kamp.jpg
+    - assets/images/rota_duo_cadir.jpg
+    - assets/images/zirve_trio_cadir.jpg
+    - assets/images/orman_kamp_tentesi.jpg
+    - assets/images/sakin_uyku_tulumu.jpg
+    - assets/images/hafif_kamp_mati.jpg
+    - assets/images/cep_kamp_yastigi.jpg
+    - assets/images/patika_kafa_feneri.jpg
+    - assets/images/atesbocegi_kamp_lambasi.jpg
+    - assets/images/mini_el_feneri.jpg
+    - assets/images/rota_celik_termos.jpg
+    - assets/images/katlanir_kamp_kupasi.jpg
+    - assets/images/gezgin_yemek_seti.jpg

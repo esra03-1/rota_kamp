@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "ad": "Rota Duo Çadır",
+    "kategori": "Barınma",
+    "fiyatKurus": 349900,
+    "kisaAciklama": "İki kişilik, kolay kurulan ve hafif kubbe kamp çadırı.",
+    "aciklama": "Hafta sonu doğa gezileri ve kısa kamp rotaları için tasarlanmış temsili iki kişilik çadır. Çift katmanlı dış tentesi, nefes alan iç filesi ve tek kişiyle dakikalar içinde kurulabilen esnek polleriyle pratik bir barınma deneyimi sunar.",
+    "gorselYolu": "assets/images/rota_duo_cadir.jpg",
+    "oneCikan": true,
+    "ozellikler": {
+      "Kapasite": "2 kişi",
+      "Ağırlık": "2,4 kg",
+      "Dış kumaş": "Su itici polyester",
+      "Kurulum": "Çift çapraz pol"
+    }
+  },
+  {
+    "id": 2,
+    "ad": "Zirve Trio Çadır",
+    "kategori": "Barınma",
+    "fiyatKurus": 479900,
+    "kisaAciklama": "Üç kişilik, geniş bagaj bölmeli dört mevsim temsili çadır.",
+    "aciklama": "Arkadaş grupları ve aile kampları için ferah iç hacim sunan üç kişilik temsili katalog çadırı. Ön bagaj bölümü sırt çantalarını ve botları kuru tutmaya yardımcı olur; rüzgar gergi ipleriyle dengeli kurulum sağlar.",
+    "gorselYolu": "assets/images/zirve_trio_cadir.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Kapasite": "3 kişi",
+      "Ağırlık": "3,6 kg",
+      "Dış kumaş": "Ripstop polyester",
+      "İç yükseklik": "125 cm"
+    }
+  },
+  {
+    "id": 3,
+    "ad": "Orman Kamp Tentesi",
+    "kategori": "Barınma",
+    "fiyatKurus": 129900,
+    "kisaAciklama": "Güneş ve hafif yağıştan koruyan çok amaçlı kamp gölgeliği.",
+    "aciklama": "Kamp alanında yemek ve dinlenme alanı oluşturmak için hafif tente çözümü. Güçlendirilmiş köşe halkaları sayesinde ağaçlara veya alüminyum direklere farklı açılarda kolayca gerilebilir.",
+    "gorselYolu": "assets/images/orman_kamp_tentesi.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Ölçü": "300 x 300 cm",
+      "Ağırlık": "950 g",
+      "Malzeme": "PU kaplamalı kumaş",
+      "Taşıma": "Sıkıştırma çantalı"
+    }
+  },
+  {
+    "id": 4,
+    "ad": "Sakin Uyku Tulumu",
+    "kategori": "Uyku",
+    "fiyatKurus": 189900,
+    "kisaAciklama": "Üç mevsim kullanıma uygun, sıcak tutan mumya kesim tulum.",
+    "aciklama": "Serin yayla ve orman gecelerinde konforlu uyku için hazırlanan temsili uyku tulumu. Yumuşak iç astarı, omuz yakası ve sıkıştırma torbasıyla sırt çantasında az yer kaplar.",
+    "gorselYolu": "assets/images/sakin_uyku_tulumu.jpg",
+    "oneCikan": true,
+    "ozellikler": {
+      "Konfor aralığı": "0 °C / +8 °C",
+      "Ağırlık": "1,35 kg",
+      "Dolgu": "Sentetik elyaf",
+      "Boyut": "210 x 80 cm"
+    }
+  },
+  {
+    "id": 5,
+    "ad": "Hafif Kamp Matı",
+    "kategori": "Uyku",
+    "fiyatKurus": 74900,
+    "kisaAciklama": "Zemin soğuğunu kesen, şişirilebilir kompakt uyku matı.",
+    "aciklama": "Sert ve soğuk zeminden yalıtım sağlamak için tasarlanmış hava kanallı kamp matı. Geniş valfi sayesinde kısa sürede şişirilir ve toplandığında matara boyutuna kadar küçülür.",
+    "gorselYolu": "assets/images/hafif_kamp_mati.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Kalınlık": "5,5 cm",
+      "Ağırlık": "520 g",
+      "Malzeme": "TPU kaplı naylon",
+      "Açık ölçü": "188 x 58 cm"
+    }
+  },
+  {
+    "id": 6,
+    "ad": "Cep Kamp Yastığı",
+    "kategori": "Uyku",
+    "fiyatKurus": 34900,
+    "kisaAciklama": "Avuç içine sığan, yumuşak yüzeyli şişme kamp yastığı.",
+    "aciklama": "Uzun yürüyüşler sonrası boyun desteği sunan ergonomik kamp yastığı. Kaymaz alt yüzeyi mat üzerinde sabit kalmasına yardımcı olur; çıkarılabilir kılıfı kolayca temizlenir.",
+    "gorselYolu": "assets/images/cep_kamp_yastigi.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Ağırlık": "110 g",
+      "Açık ölçü": "42 x 28 cm",
+      "Üst yüzey": "Fırçalanmış mikrofiber",
+      "Katlı boyut": "10 x 6 cm"
+    }
+  },
+  {
+    "id": 7,
+    "ad": "Patika Kafa Feneri",
+    "kategori": "Aydınlatma",
+    "fiyatKurus": 59900,
+    "kisaAciklama": "Eller serbest gece yürüyüşü ve kamp kurulumu için LED fener.",
+    "aciklama": "Akşam kamp işlerinde ve gece patika yürüyüşlerinde dengeli aydınlatma sağlayan hafif kafa feneri. Ayarlanabilir baş bandı, eğim mekanizması ve farklı ışık modlarıyla pratik kullanım sunar.",
+    "gorselYolu": "assets/images/patika_kafa_feneri.jpg",
+    "oneCikan": true,
+    "ozellikler": {
+      "Işık gücü": "350 lümen",
+      "Ağırlık": "85 g",
+      "Güç": "USB-C şarjlı",
+      "Koruma": "Sıçramaya dayanıklı"
+    }
+  },
+  {
+    "id": 8,
+    "ad": "Ateşböceği Kamp Lambası",
+    "kategori": "Aydınlatma",
+    "fiyatKurus": 89900,
+    "kisaAciklama": "Çadır içi ve masa üstü için sıcak tonlu askılı kamp lambası.",
+    "aciklama": "Göz yormayan sıcak ışığıyla kamp akşamlarına sakin bir atmosfer katan taşınabilir lamba. Katlanabilir metal kulpu sayesinde çadır tavanına asılabilir veya masa üzerinde kullanılabilir.",
+    "gorselYolu": "assets/images/atesbocegi_kamp_lambasi.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Işık tonu": "Sıcak beyaz (2700K)",
+      "Çalışma süresi": "18 saate kadar",
+      "Ağırlık": "240 g",
+      "Gövde": "Mat alüminyum ve polikarbon"
+    }
+  },
+  {
+    "id": 9,
+    "ad": "Mini El Feneri",
+    "kategori": "Aydınlatma",
+    "fiyatKurus": 39900,
+    "kisaAciklama": "Cebe sığan, dayanıklı alüminyum gövdeli kompakt el feneri.",
+    "aciklama": "Her çantada yedek aydınlatma olarak taşınabilecek sağlam gövdeli mini el feneri. Tek tuşla parlaklık kademeleri arasında geçiş yapar ve bilek ipiyle güvenli tutuş sağlar.",
+    "gorselYolu": "assets/images/mini_el_feneri.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Işık gücü": "280 lümen",
+      "Uzunluk": "9,8 cm",
+      "Ağırlık": "72 g",
+      "Gövde": "Eloksallı alüminyum"
+    }
+  },
+  {
+    "id": 10,
+    "ad": "Rota Çelik Termos",
+    "kategori": "Kamp Mutfağı",
+    "fiyatKurus": 79900,
+    "kisaAciklama": "Çift cidarlı vakum yalıtımlı, 1 litre paslanmaz çelik termos.",
+    "aciklama": "Sabah kahvesini veya sıcak çayı gün boyu korumak için üretilmiş temsili kamp termosu. Kapağı bardak olarak kullanılabilir; mat dış kaplaması eldivenle bile rahat kavranır.",
+    "gorselYolu": "assets/images/rota_celik_termos.jpg",
+    "oneCikan": true,
+    "ozellikler": {
+      "Hacim": "1000 ml",
+      "Malzeme": "304 paslanmaz çelik",
+      "Ağırlık": "580 g",
+      "Yalıtım": "Çift cidarlı vakum"
+    }
+  },
+  {
+    "id": 11,
+    "ad": "Katlanır Kamp Kupası",
+    "kategori": "Kamp Mutfağı",
+    "fiyatKurus": 24900,
+    "kisaAciklama": "Çantada düzleşerek yer açan, gıda uyumlu silikon kupa.",
+    "aciklama": "Hafif yürüyüşlerde ve kısa molalarda sıcak veya soğuk içecekler için katlanabilir kamp kupası. Paslanmaz çelik üst halkası dik durmasını kolaylaştırır ve temizliği oldukça pratiktir.",
+    "gorselYolu": "assets/images/katlanir_kamp_kupasi.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Hacim": "350 ml",
+      "Ağırlık": "68 g",
+      "Malzeme": "Silikon ve paslanmaz çelik",
+      "Katlı yükseklik": "2,5 cm"
+    }
+  },
+  {
+    "id": 12,
+    "ad": "Gezgin Yemek Seti",
+    "kategori": "Kamp Mutfağı",
+    "fiyatKurus": 109900,
+    "kisaAciklama": "İç içe geçen tencere ve tavadan oluşan iki kişilik pişirme seti.",
+    "aciklama": "Kamp ocağında pratik öğünler hazırlamak için tasarlanmış eloksallı alüminyum pişirme seti. Katlanan ısı yalıtımlı sapları ve iç içe geçen formu sayesinde çanta içinde düzenli taşınır.",
+    "gorselYolu": "assets/images/gezgin_yemek_seti.jpg",
+    "oneCikan": false,
+    "ozellikler": {
+      "Parça sayısı": "2 parça (tencere + tava)",
+      "Hacim": "1,2 L tencere",
+      "Ağırlık": "390 g",
+      "Malzeme": "Sert eloksallı alüminyum"
+    }
+  }
+]

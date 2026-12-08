@@ -1,0 +1,38 @@
+# Flutter / Dart derleme ve araç çıktıları
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+
+# IDE ve düzenleyici yerel ayarları
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*~
+
+# Android yerel derleme ve makineye özel ayarlar
+android/local.properties
+android/.gradle/
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.jks
+*.keystore
+
+# İşletim sistemi geçici dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Geçici ve gizli dosyalar
+*.log
+.env
+.env.*
