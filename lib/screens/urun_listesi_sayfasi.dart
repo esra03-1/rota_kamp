@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../controllers/sepet_yoneticisi.dart';
@@ -204,10 +206,8 @@ class _UrunListesiSayfasiState extends State<UrunListesiSayfasi> {
             Expanded(
               child: FutureBuilder<List<Urun>>(
                 future: _urunlerFuture,
-                builder: (
-                  BuildContext context,
-                  AsyncSnapshot<List<Urun>> snapshot,
-                ) {
+                builder:
+                    (BuildContext context, AsyncSnapshot<List<Urun>> snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Center(child: CircularProgressIndicator());
                   }
@@ -278,7 +278,7 @@ class _UrunListesiSayfasiState extends State<UrunListesiSayfasi> {
                                           .clamp(1.0, 2.0);
                                   final double kartYuksekligi =
                                       (kartGenisligi / 1.15) +
-                                          (126 * yaziOlcegi);
+                                          (156 * yaziOlcegi);
 
                                   return GridView.builder(
                                     padding: const EdgeInsets.fromLTRB(
@@ -295,10 +295,8 @@ class _UrunListesiSayfasiState extends State<UrunListesiSayfasi> {
                                       mainAxisSpacing: 12,
                                       mainAxisExtent: kartYuksekligi,
                                     ),
-                                    itemBuilder: (
-                                      BuildContext context,
-                                      int index,
-                                    ) {
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
                                       final Urun urun = filtrelenmis[index];
                                       return UrunKarti(
                                         urun: urun,

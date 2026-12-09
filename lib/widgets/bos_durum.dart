@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../theme/uygulama_temasi.dart';
@@ -36,11 +38,7 @@ class BosDurum extends StatelessWidget {
                   color: UygulamaTemasi.yumusakYesil,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Icon(
-                  ikon,
-                  size: 36,
-                  color: UygulamaTemasi.anaRenk,
-                ),
+                child: Icon(ikon, size: 36, color: UygulamaTemasi.anaRenk),
               ),
               const SizedBox(height: 16),
               Text(

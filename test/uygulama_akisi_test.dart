@@ -1,5 +1,5 @@
-import 'dart:typed_data';
-
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,15 +76,13 @@ void main() {
         assetBundle: _TestAssetBundle(_ornekKatalogJson),
       );
 
-      final List<Urun> urunler =
-          UrunVeriKaynagi.jsonMetnindenUrunleriCozumle(_ornekKatalogJson);
+      final List<Urun> urunler = UrunVeriKaynagi.jsonMetnindenUrunleriCozumle(
+        _ornekKatalogJson,
+      );
       final Urun cadir = urunler.first;
 
       await tester.pumpWidget(
-        RotaKampUygulamasi(
-          veriKaynagi: veriKaynagi,
-          sepetYoneticisi: sepet,
-        ),
+        RotaKampUygulamasi(veriKaynagi: veriKaynagi, sepetYoneticisi: sepet),
       );
       await tester.pumpAndSettle();
 
@@ -107,10 +105,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        RotaKampUygulamasi(
-          veriKaynagi: veriKaynagi,
-          sepetYoneticisi: sepet,
-        ),
+        RotaKampUygulamasi(veriKaynagi: veriKaynagi, sepetYoneticisi: sepet),
       );
       await tester.pumpAndSettle();
 
@@ -132,10 +127,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        RotaKampUygulamasi(
-          veriKaynagi: veriKaynagi,
-          sepetYoneticisi: sepet,
-        ),
+        RotaKampUygulamasi(veriKaynagi: veriKaynagi, sepetYoneticisi: sepet),
       );
       await tester.pumpAndSettle();
 

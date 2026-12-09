@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Rota Kamp uygulamasının doğa temalı renk paleti ve Material 3 tema ayarları.
@@ -61,10 +63,7 @@ class UygulamaTemasi {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -76,25 +75,23 @@ class UygulamaTemasi {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: anaRenk,
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: kartZemin,
         hintStyle: const TextStyle(color: ikincilYazi),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: sinirRenk),
@@ -122,9 +119,7 @@ class UygulamaTemasi {
           fontWeight: FontWeight.w600,
         ),
         side: const BorderSide(color: sinirRenk),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         showCheckmark: false,
       ),
       snackBarTheme: SnackBarThemeData(
@@ -132,14 +127,9 @@ class UygulamaTemasi {
         backgroundColor: anaYazi,
         contentTextStyle: const TextStyle(color: Colors.white),
         actionTextColor: const Color(0xFFF3B38E),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
-      dividerTheme: const DividerThemeData(
-        color: sinirRenk,
-        thickness: 1,
-      ),
+      dividerTheme: const DividerThemeData(color: sinirRenk, thickness: 1),
     );
   }
 }

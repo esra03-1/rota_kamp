@@ -23,46 +23,48 @@ Urun _ornekUrun({
 
 void main() {
   group('SepetYoneticisi', () {
-    test('ayni urun tekrar eklenince satir cogaltmaz ve toplam dogru hesaplanir',
-        () {
-      final SepetYoneticisi sepet = SepetYoneticisi();
-      addTearDown(sepet.dispose);
+    test(
+      'ayni urun tekrar eklenince satir cogaltmaz ve toplam dogru hesaplanir',
+      () {
+        final SepetYoneticisi sepet = SepetYoneticisi();
+        addTearDown(sepet.dispose);
 
-      final Urun cadir = _ornekUrun(
-        id: 1,
-        ad: 'Rota Duo Çadır',
-        fiyatKurus: 349900,
-      );
-      final Urun fener = _ornekUrun(
-        id: 7,
-        ad: 'Patika Kafa Feneri',
-        fiyatKurus: 59900,
-      );
+        final Urun cadir = _ornekUrun(
+          id: 1,
+          ad: 'Rota Duo Çadır',
+          fiyatKurus: 349900,
+        );
+        final Urun fener = _ornekUrun(
+          id: 7,
+          ad: 'Patika Kafa Feneri',
+          fiyatKurus: 59900,
+        );
 
-      sepet.sepeteEkle(cadir);
-      sepet.sepeteEkle(cadir);
-      sepet.sepeteEkle(fener);
+        sepet.sepeteEkle(cadir);
+        sepet.sepeteEkle(cadir);
+        sepet.sepeteEkle(fener);
 
-      expect(sepet.ogeler.length, 2);
-      expect(sepet.toplamAdet, 3);
-      expect(sepet.toplamFiyatKurus, 759700);
-      expect(kurusBicimlendir(sepet.toplamFiyatKurus), '7.597,00 TL');
+        expect(sepet.ogeler.length, 2);
+        expect(sepet.toplamAdet, 3);
+        expect(sepet.toplamFiyatKurus, 759700);
+        expect(kurusBicimlendir(sepet.toplamFiyatKurus), '7.597,00 TL');
 
-      expect(sepet.adetAzalt(cadir.id), SepetIslemSonucu.basarili);
-      expect(sepet.toplamAdet, 2);
-      expect(sepet.toplamFiyatKurus, 409800);
-      expect(kurusBicimlendir(sepet.toplamFiyatKurus), '4.098,00 TL');
+        expect(sepet.adetAzalt(cadir.id), SepetIslemSonucu.basarili);
+        expect(sepet.toplamAdet, 2);
+        expect(sepet.toplamFiyatKurus, 409800);
+        expect(kurusBicimlendir(sepet.toplamFiyatKurus), '4.098,00 TL');
 
-      sepet.urunuKaldir(fener.id);
-      expect(sepet.toplamAdet, 1);
-      expect(sepet.toplamFiyatKurus, 349900);
-      expect(kurusBicimlendir(sepet.toplamFiyatKurus), '3.499,00 TL');
+        sepet.urunuKaldir(fener.id);
+        expect(sepet.toplamAdet, 1);
+        expect(sepet.toplamFiyatKurus, 349900);
+        expect(kurusBicimlendir(sepet.toplamFiyatKurus), '3.499,00 TL');
 
-      sepet.sepetiTemizle();
-      expect(sepet.bosMu, isTrue);
-      expect(sepet.toplamAdet, 0);
-      expect(sepet.toplamFiyatKurus, 0);
-    });
+        sepet.sepetiTemizle();
+        expect(sepet.bosMu, isTrue);
+        expect(sepet.toplamAdet, 0);
+        expect(sepet.toplamFiyatKurus, 0);
+      },
+    );
 
     test('1 ile 99 adet sinirlarini korur', () {
       final SepetYoneticisi sepet = SepetYoneticisi();

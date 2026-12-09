@@ -11,10 +11,10 @@ Rota Kamp, beş günlük temel Flutter eğitimi kapsamında geliştirilmiş çev
 
 ## Ortam ve Sürüm Bilgisi
 
-- **Flutter SDK**: Henüz bu makinede doğrulanmadı (kurulum sonrası `flutter --version` çıktısı buraya eklenmelidir).
-- **Dart SDK**: Henüz bu makinede doğrulanmadı (`pubspec.yaml` hedef aralığı: `>=3.2.0 <4.0.0`).
-- **Doğrulanan Android cihaz / emülatör**: Henüz doğrulanmadı (ortamda Android Studio / Android SDK kurulu değil).
-- **Kontrol edilen kurulu araç**: Visual Studio Code `1.149.0`, Git, GitHub CLI.
+- **Flutter SDK**: `3.50.2` (channel `stable`, revision `7ba05ddf9b`)
+- **Dart SDK**: `3.14.2` (stable, `windows_x64`)
+- **Doğrulanan Android cihaz / emülatör**: `sdk gphone64 x86 64` (`emulator-5554`, Pixel 6, Android 14 / API 34, `1080×2400`)
+- **Kontrol edilen araçlar**: Visual Studio Code `1.149.0`, OpenJDK `21.0.8`, Android SDK (`platform-tools`, `android-35`, `android-36`, `emulator`), Git, GitHub CLI.
 
 ## Gereken Araçlar
 
@@ -41,6 +41,7 @@ Teknik kontrolleri çalıştırmak için:
 dart format lib test
 flutter analyze
 flutter test
+flutter build apk --debug
 ```
 
 ## Klasör Yapısı
@@ -67,30 +68,31 @@ rota_kamp/
 
 ## Veri ve Kapsam Kararları
 
-- **Yerel JSON ve çevrimdışı çalışma**: Eğitim yönergesinde yer alan harici demo API adresleri yerine, dersin JSON simülasyonu ve `Image.asset` hedeflerine uygun olarak tüm ürün verileri `assets/data/urunler.json` dosyasından, tüm görseller ise `assets/images/` klasöründen çevrimdışı yüklenir.
+- **Yerel JSON ve çevrimdışı çalışma**: Eğitim yönergesinde yer alan harici demo API adresleri yerine, dersin JSON simülasyonu ve `Image.asset` hedeflerine uygun olarak tüm ürün verileri `assets/data/urunler.json` dosyasından, tüm görseller ise `assets/images/` klasöründen çevrimdışı yüklenir. Uçuş modunda (internet olmadan) çalıştığı emülatörde doğrulanmıştır.
 - **Temsili veriler ve deneme sepeti**: Ürün isimleri, teknik özellikler ve fiyatlar eğitim amaçlı temsili değerlerdir. Gerçek ödeme, kullanıcı hesabı veya sunucu kaydı yoktur. Sepet yalnızca uygulama oturumu boyunca bellekte tutulur; uygulama tamamen kapatılıp yeniden açıldığında sıfırlanması beklenen davranıştır.
 
 ## Ekran Görüntüleri
 
-Gerçek Android cihaz veya emülatör erişimi henüz kurulmadığı için ekran görüntüleri alınmamıştır. Uygulama çalıştırıldıktan sonra aşağıdaki 6 ekran görüntüsü `docs/screenshots/` klasörüne kaydedilip bu bölüme göreli bağlantılarla eklenmelidir:
+Tüm ekran görüntüleri Android 14 (API 34) emülatöründe (`emulator-5554`) çalışan gerçek uygulamadan alınmıştır.
 
-1. `docs/screenshots/01_ana_sayfa.png`
-2. `docs/screenshots/02_urun_listesi.png`
-3. `docs/screenshots/03_arama_ve_filtre.png`
-4. `docs/screenshots/04_urun_detay.png`
-5. `docs/screenshots/05_dolu_sepet.png`
-6. `docs/screenshots/06_bos_sepet.png`
+| Ana Sayfa | Ürün Listesi | Arama ve Filtre |
+|---|---|---|
+| ![Ana Sayfa](docs/screenshots/01_ana_sayfa.png) | ![Ürün Listesi](docs/screenshots/02_urun_listesi.png) | ![Arama ve Filtre](docs/screenshots/03_arama_ve_filtre.png) |
 
-Emülatör açıkken ekran görüntüsü almak için (örnek):
+| Ürün Detayı | Dolu Sepet (3 ürün — 7.597,00 TL) | Boş Sepet |
+|---|---|---|
+| ![Ürün Detayı](docs/screenshots/04_urun_detay.png) | ![Dolu Sepet](docs/screenshots/05_dolu_sepet.png) | ![Boş Sepet](docs/screenshots/06_bos_sepet.png) |
 
-```bash
-adb exec-out screencap -p > docs/screenshots/01_ana_sayfa.png
-```
+## Doğrulanan Kontroller
 
-## Doğrulama Durumu
+- `flutter pub get`: Başarılı (yalnızca Flutter SDK ve `flutter_test` geçişli bağımlılıkları; gerçek `pubspec.lock` üretildi).
+- `dart format lib test`: 19 dosya biçimlendirildi.
+- `flutter analyze`: **No issues found!**
+- `flutter test`: **9/9 test geçti** (`Urun.fromJson/toJson`, hata yakalama, kuruş biçimlendirme, Türkçe arama normalizasyonu, sepet 1–99 sınırları ve sayısal senaryo, Route Arguments + geçersiz argüman koruması, birleşik arama/kategori).
+- `flutter build apk --debug`: `build\app\outputs\flutter-apk\app-debug.apk` başarıyla derlendi.
+- **Android 14 (`emulator-5554`) canlı doğrulama**: Ana sayfa, 4 kategori, 12 ürün, `GridView.builder`, birleşik arama + Türkçe `İ/i` eşleşmesi, Route Arguments detay ekranı, 2 × Rota Duo Çadır + 1 × Patika Kafa Feneri (`7.597,00 TL` → `4.098,00 TL` → `3.499,00 TL`), deneme alışverişi onayı ve boş sepet, klavye açık görünüm, 1.35× büyük yazı ölçeği ve uçuş modunda çevrimdışı açılış doğrulandı.
 
-- **Doğrulandı**: Klasör yapısı, sıfır üçüncü taraf bağımlılık, 12 ürünlük JSON şeması, 14 asset dosyasının `pubspec.yaml` ile birebir eşleşmesi, sayısal sepet senaryosu verileri ve public GitHub deposu (`https://github.com/esra03-1/rota_kamp`).
-- **Tamamlanmadı**: Flutter SDK ve Android SDK/Emülatör kurulumu mevcut ağ hızındaki kesintiler (~20–150 KB/s) nedeniyle tamamlanamadığından `flutter pub get` (`pubspec.lock`), `flutter analyze`, `flutter test`, `flutter build apk --debug`, Android cihaz/emülatör çalıştırması ve gerçek ekran görüntüleri henüz doğrulanmamıştır. Ayrıntılar için [docs/dogrulama.md](docs/dogrulama.md) dosyasına bakabilirsiniz.
+Ayrıntılı doğrulama kayıtları için [docs/dogrulama.md](docs/dogrulama.md) ve [docs/gereksinim_karsilama.md](docs/gereksinim_karsilama.md) dosyalarına bakabilirsiniz.
 
 ## Geliştirici
 

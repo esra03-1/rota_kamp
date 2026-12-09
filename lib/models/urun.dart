@@ -26,7 +26,9 @@ class Urun {
   factory Urun.fromJson(Map<String, dynamic> json) {
     final Object? idHam = json['id'];
     if (idHam is! int || idHam <= 0) {
-      throw const FormatException('Ürün kimliği (id) pozitif bir tamsayı olmalıdır.');
+      throw const FormatException(
+        'Ürün kimliği (id) pozitif bir tamsayı olmalıdır.',
+      );
     }
 
     final String ad = _zorunluMetinOku(json, 'ad');

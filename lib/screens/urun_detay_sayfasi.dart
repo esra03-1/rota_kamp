@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../controllers/sepet_yoneticisi.dart';
@@ -10,10 +12,7 @@ import '../widgets/sepet_ikonu.dart';
 
 /// Named route argümanıyla taşınan ürünün ayrıntılarını gösteren ekran.
 class UrunDetaySayfasi extends StatelessWidget {
-  const UrunDetaySayfasi({
-    super.key,
-    required this.sepetYoneticisi,
-  });
+  const UrunDetaySayfasi({super.key, required this.sepetYoneticisi});
 
   final SepetYoneticisi sepetYoneticisi;
 

@@ -1,5 +1,8 @@
 # Üçüncü taraf lint paketi kullanılmadan, yalnızca Dart SDK yerleşik kuralları ile analiz yapılandırması.
 analyzer:
+  exclude:
+    - build/**
+    - android/**
   language:
     strict-casts: true
     strict-raw-types: true

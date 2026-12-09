@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'controllers/sepet_yoneticisi.dart';
@@ -21,11 +23,7 @@ class RotaAdlari {
 
 /// Uygulamanın kök widget'ı: ortak sepet yöneticisinin sahibi ve rota dağıtıcısı.
 class RotaKampUygulamasi extends StatefulWidget {
-  const RotaKampUygulamasi({
-    super.key,
-    this.veriKaynagi,
-    this.sepetYoneticisi,
-  });
+  const RotaKampUygulamasi({super.key, this.veriKaynagi, this.sepetYoneticisi});
 
   final UrunVeriKaynagi? veriKaynagi;
   final SepetYoneticisi? sepetYoneticisi;
@@ -81,16 +79,14 @@ class _RotaKampUygulamasiState extends State<RotaKampUygulamasi> {
       case RotaAdlari.urunDetay:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (BuildContext context) => UrunDetaySayfasi(
-            sepetYoneticisi: _sepetYoneticisi,
-          ),
+          builder: (BuildContext context) =>
+              UrunDetaySayfasi(sepetYoneticisi: _sepetYoneticisi),
         );
       case RotaAdlari.sepet:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (BuildContext context) => SepetSayfasi(
-            sepetYoneticisi: _sepetYoneticisi,
-          ),
+          builder: (BuildContext context) =>
+              SepetSayfasi(sepetYoneticisi: _sepetYoneticisi),
         );
       default:
         return MaterialPageRoute<void>(

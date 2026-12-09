@@ -4,12 +4,7 @@ import '../models/sepet_ogesi.dart';
 import '../models/urun.dart';
 
 /// Sepet güncelleme işlemlerinin sonucunu bildirir.
-enum SepetIslemSonucu {
-  basarili,
-  maksimumSinir,
-  minimumSinir,
-  bulunamadi,
-}
+enum SepetIslemSonucu { basarili, maksimumSinir, minimumSinir, bulunamadi }
 
 /// Uygulama oturumu boyunca sepet durumunu yöneten ortak state sınıfı.
 class SepetYoneticisi extends ChangeNotifier {
@@ -41,7 +36,9 @@ class SepetYoneticisi extends ChangeNotifier {
   }
 
   int urunAdedi(int urunId) {
-    final int indeks = _ogeler.indexWhere((SepetOgesi o) => o.urun.id == urunId);
+    final int indeks = _ogeler.indexWhere(
+      (SepetOgesi o) => o.urun.id == urunId,
+    );
     if (indeks == -1) {
       return 0;
     }
@@ -49,7 +46,9 @@ class SepetYoneticisi extends ChangeNotifier {
   }
 
   SepetIslemSonucu sepeteEkle(Urun urun) {
-    final int indeks = _ogeler.indexWhere((SepetOgesi o) => o.urun.id == urun.id);
+    final int indeks = _ogeler.indexWhere(
+      (SepetOgesi o) => o.urun.id == urun.id,
+    );
     if (indeks == -1) {
       _ogeler.add(SepetOgesi(urun: urun, adet: minAdet));
       notifyListeners();
@@ -67,7 +66,9 @@ class SepetYoneticisi extends ChangeNotifier {
   }
 
   SepetIslemSonucu adetArtir(int urunId) {
-    final int indeks = _ogeler.indexWhere((SepetOgesi o) => o.urun.id == urunId);
+    final int indeks = _ogeler.indexWhere(
+      (SepetOgesi o) => o.urun.id == urunId,
+    );
     if (indeks == -1) {
       return SepetIslemSonucu.bulunamadi;
     }
@@ -83,7 +84,9 @@ class SepetYoneticisi extends ChangeNotifier {
   }
 
   SepetIslemSonucu adetAzalt(int urunId) {
-    final int indeks = _ogeler.indexWhere((SepetOgesi o) => o.urun.id == urunId);
+    final int indeks = _ogeler.indexWhere(
+      (SepetOgesi o) => o.urun.id == urunId,
+    );
     if (indeks == -1) {
       return SepetIslemSonucu.bulunamadi;
     }

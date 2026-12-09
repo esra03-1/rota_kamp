@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../controllers/sepet_yoneticisi.dart';
@@ -9,10 +11,7 @@ import '../widgets/bos_durum.dart';
 
 /// ListView.builder ile sepet satırlarını ve deneme alışveriş akışını sunan ekran.
 class SepetSayfasi extends StatelessWidget {
-  const SepetSayfasi({
-    super.key,
-    required this.sepetYoneticisi,
-  });
+  const SepetSayfasi({super.key, required this.sepetYoneticisi});
 
   final SepetYoneticisi sepetYoneticisi;
 
@@ -328,8 +327,9 @@ class _SepetSatiri extends StatelessWidget {
                               icon: const Icon(Icons.remove, size: 18),
                             ),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 6),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                              ),
                               child: Text(
                                 '${oge.adet}',
                                 style: const TextStyle(

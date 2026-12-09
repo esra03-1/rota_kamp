@@ -1,3 +1,5 @@
+// PDF yönergesi gereği ekstra paket eklenmeden SDK içi material.dart kullanılır.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../controllers/sepet_yoneticisi.dart';
@@ -152,10 +154,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
               const SizedBox(height: 8),
               FutureBuilder<List<Urun>>(
                 future: _urunlerFuture,
-                builder: (
-                  BuildContext context,
-                  AsyncSnapshot<List<Urun>> snapshot,
-                ) {
+                builder:
+                    (BuildContext context, AsyncSnapshot<List<Urun>> snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Padding(
                       padding: EdgeInsets.symmetric(vertical: 40),
@@ -174,31 +174,31 @@ class _AnaSayfaState extends State<AnaSayfa> {
                   }
 
                   final List<Urun> tumUrunler = snapshot.data ?? <Urun>[];
-                  final List<Urun> oneCikanlar = tumUrunler
-                      .where((Urun u) => u.oneCikan)
-                      .toList();
+                  final List<Urun> oneCikanlar =
+                      tumUrunler.where((Urun u) => u.oneCikan).toList();
 
                   if (oneCikanlar.isEmpty) {
                     return const BosDurum(
                       ikon: Icons.inventory_2_outlined,
                       baslik: 'Öne çıkan ürün yok',
-                      aciklama: 'Tüm kataloğu incelemek için ürünler ekranına geçebilirsin.',
+                      aciklama:
+                          'Tüm kataloğu incelemek için ürünler ekranına geçebilirsin.',
                     );
                   }
 
                   return LayoutBuilder(
-                    builder: (BuildContext context, BoxConstraints constraints) {
+                    builder:
+                        (BuildContext context, BoxConstraints constraints) {
                       final double genislik = constraints.maxWidth;
-                      final int sutunSayisi = genislik < 340
-                          ? 1
-                          : (genislik >= 700 ? 3 : 2);
+                      final int sutunSayisi =
+                          genislik < 340 ? 1 : (genislik >= 700 ? 3 : 2);
                       final double kartGenisligi =
                           (genislik - ((sutunSayisi - 1) * 12)) / sutunSayisi;
-                      final double yaziOlcegi = MediaQuery.textScalerOf(context)
-                          .scale(1.0)
-                          .clamp(1.0, 2.0);
+                      final double yaziOlcegi = MediaQuery.textScalerOf(
+                        context,
+                      ).scale(1.0).clamp(1.0, 2.0);
                       final double kartYuksekligi =
-                          (kartGenisligi / 1.15) + (126 * yaziOlcegi);
+                          (kartGenisligi / 1.15) + (156 * yaziOlcegi);
 
                       return GridView.builder(
                         shrinkWrap: true,
@@ -281,19 +281,16 @@ class _BannerAlani extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: <Color>[
-                        Color(0x2615241D),
-                        Color(0xCC15241D),
-                      ],
+                      colors: <Color>[Color(0x2615241D), Color(0xCC15241D)],
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
+                const Padding(
+                  padding: EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.end,
-                    children: const <Widget>[
+                    children: <Widget>[
                       Text(
                         'Kamp ve Doğa Ekipmanları',
                         maxLines: 1,
@@ -327,10 +324,7 @@ class _BannerAlani extends StatelessWidget {
 }
 
 class _KategoriOgesi {
-  const _KategoriOgesi({
-    required this.ad,
-    required this.ikon,
-  });
+  const _KategoriOgesi({required this.ad, required this.ikon});
 
   final String ad;
   final IconData ikon;
