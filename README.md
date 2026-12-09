@@ -35,6 +35,13 @@ flutter devices
 flutter run
 ```
 
+Mevcut Windows emülatörünü açmak için Android Studio Welcome ekranında
+**More Actions → Virtual Device Manager → rota_kamp_api34 → ▶** yolunu kullanın.
+Telefon penceresinin başlığı `Android Emulator - rota_kamp_api34:5554` olur.
+Cihaz listede görünüyor fakat telefon penceresi yoksa ikinci bir emülatör
+başlatmayın; mevcut cihazı durdurup Device Manager üzerinden tekrar açın.
+Bu projede pencere ekran içine sığacak şekilde %30 ölçekle doğrulandı.
+
 Teknik kontrolleri çalıştırmak için:
 
 ```bash
@@ -88,7 +95,7 @@ Tüm ekran görüntüleri Android 14 (API 34) emülatöründe (`emulator-5554`) 
 - `flutter pub get`: Başarılı (yalnızca Flutter SDK ve `flutter_test` geçişli bağımlılıkları; gerçek `pubspec.lock` üretildi).
 - `dart format lib test`: 19 dosya biçimlendirildi.
 - `flutter analyze`: **No issues found!**
-- `flutter test`: **9/9 test geçti** (`Urun.fromJson/toJson`, hata yakalama, kuruş biçimlendirme, Türkçe arama normalizasyonu, sepet 1–99 sınırları ve sayısal senaryo, Route Arguments + geçersiz argüman koruması, birleşik arama/kategori).
+- `flutter test`: **10/10 test geçti** (`Urun.fromJson/toJson`, hata yakalama, kuruş biçimlendirme, Türkçe arama normalizasyonu, sepet 1–99 sınırları ve sayısal senaryo, 100 adet rozetinin güncellenmesi, Route Arguments + geçersiz argüman koruması, birleşik arama/kategori).
 - `flutter build apk --debug`: `build\app\outputs\flutter-apk\app-debug.apk` başarıyla derlendi.
 - **Android 14 (`emulator-5554`) canlı doğrulama**: Ana sayfa, 4 kategori, 12 ürün, `GridView.builder`, birleşik arama + Türkçe `İ/i` eşleşmesi, Route Arguments detay ekranı, 2 × Rota Duo Çadır + 1 × Patika Kafa Feneri (`7.597,00 TL` → `4.098,00 TL` → `3.499,00 TL`), deneme alışverişi onayı ve boş sepet, klavye açık görünüm, 1.35× büyük yazı ölçeği ve uçuş modunda çevrimdışı açılış doğrulandı.
 

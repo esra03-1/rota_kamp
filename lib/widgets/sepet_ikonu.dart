@@ -51,7 +51,7 @@ class SepetIkonu extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      toplamAdet > 99 ? '99+' : '$toplamAdet',
+                      '$toplamAdet',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: Colors.white,

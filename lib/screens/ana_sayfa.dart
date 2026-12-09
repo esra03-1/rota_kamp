@@ -343,7 +343,11 @@ class _KategoriBolumu extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final int sutun = constraints.maxWidth >= 600 ? 4 : 2;
+        final double yaziOlcegi = MediaQuery.textScalerOf(context).scale(1.0);
+        // Dar ekranda veya büyük yazıda kategori adlarını rahat okunur tut.
+        final int sutun = constraints.maxWidth >= 600
+            ? 4
+            : (constraints.maxWidth < 340 || yaziOlcegi >= 1.3 ? 1 : 2);
         return GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

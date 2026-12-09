@@ -2,6 +2,24 @@
 
 Bu dosya, `rota_kamp` projesi üzerinde gerçek ortamda çalıştırılan araç, analiz, test, derleme ve Android emülatör kontrollerinin sonuçlarını kaydeder.
 
+## 9 Aralık 2026 — Devralma Denetimi
+
+- Yerel repo ve uzak `main` başlangıçta aynı `c9a814f` commit'indeydi; çalışma ağacı temizdi. GitHub CLI depoyu `PUBLIC` olarak doğruladı.
+- Yönergenin beş sayfası metin ve görüntü olarak incelendi. Sayfa 2–3 JSON simülasyonu ve yerel asset yönetimini içeriyor; sayfa 3–4 demo API kaynaklarını açıklıyor. Yerel JSON + `Image.asset` çözümünü yasaklayan açık bir madde yok; bu kapsam korundu.
+- İlk durumda ADB cihazı açılmıştı fakat emülatörün Windows pencere tanıtıcısı yoktu. Mevcut AVD, `adb emu kill` ile kontrollü kapatılıp Android Studio'nun **More Actions → Virtual Device Manager** ekranından açıldı. Veri silinmedi ve yeni AVD oluşturulmadı.
+- Yeni pencere monitör dışında kaldığından, emülatör kapatılarak `emulator-user.ini` içindeki yalnızca pencere konumu `(120, 60)` ve ölçeği `0.300000` yapıldı. Device Manager'dan yeniden açılan gerçek telefon penceresinde Rota Kamp ana sayfası görsel olarak incelendi; kullanıcı da pencereyi gördüğünü doğruladı. `-gpu host` parametresi zorlanmadı.
+- Flutter `3.50.2`, Dart `3.14.2` yeniden komutla doğrulandı. Gradle `9.5.0`, AGP `9.3.1`, Kotlin `2.4.20` değerleri kurulu Flutter SDK'nin `gradle_utils.dart` şablon varsayılanlarıyla eşleşiyor; Android derleme yapılandırması değiştirilmedi.
+- Sepet rozeti toplamı `99+` olarak kesmek yerine tam adet gösterecek şekilde düzeltildi. 99 çadır + 1 fener için `100`, azaltma sonrası `99` gösterimini sınayan widget testi eklendi.
+- Ana sayfa kategorileri dar ekranda veya 1.3 ve üzeri yazı ölçeğinde tek sütuna geçer; kategori adlarının dar sütunlarda bölünmesi giderildi.
+- Son kod üzerinde `flutter pub get`, `dart format lib test` (19 dosya, değişiklik yok), `flutter analyze` (sorun yok), `flutter test` (10/10) ve `flutter build apk --debug` başarılı. APK mevcut `emulator-5554` cihazına `adb install -r` ile yüklendi.
+- ADB ile canlı akış: Barınma kategorisi 3 ürün; `iki` araması 1 doğru ürün; detay, iki kez ekleme ve ekranlar arasında 2/3 rozetleri; 2 çadır + 1 fener için `7.597,00 TL`, azaltınca `4.098,00 TL`, fener kaldırılınca `3.499,00 TL`; deneme alışverişi onayı, boş sepet ve kataloğa dönüş doğrulandı.
+- Son APK'de uçuş modu açıkken soğuk açılış; `wm size 840x1600` ve `font_scale 1.35` ile ana sayfa, kategori, arama/klavye, detay ve sepete ekleme kontrol edildi. Ekran görüntüleri görsel olarak incelendi; kategori adları tek sütunda okunaklı. Logcat'te `RenderFlex overflowed`, `EXCEPTION CAUGHT`, `Unable to load asset` bulunmadı. Test sonunda ekran `1080×2400`, yazı ölçeği `1.0`, uçuş modu kapalı durumuna döndü.
+- Uçuş modunda tam 12 ürün kataloğu ayrıca baştan sona kaydırıldı; Flutter kayıtlarında asset veya yerleşim hatası oluşmadı. Android cihaz modeli `sdk_gphone64_x86_64`, Android `14`, API `34` olarak ADB ile yeniden doğrulandı.
+- Teslimdeki altı PNG, gerçek `adb exec-out screencap -p` çıktılarıyla yenilendi; dosyalar açılarak incelendi. Masaüstü pencere görünürlüğü bu cihaz görüntülerinden ayrı doğrulandı.
+- Soğuk açılışta ADB UI ağacının hazır olmasını beklemek gerektiği görüldü; geçici kontrol betiğinde önceki ağaç dosyasına güvenmek yerine başarılı güncel döküm beklendi. Bu durum uygulama testi başarısı olarak sayılmadı.
+
+Aşağıdaki bölümler ilk doğrulama kayıtlarını ve gereksinimlerin karşılıklarını içerir; bu başlık devralma sırasında yeniden yapılan kontrolleri ayırır.
+
 ## 1. Doğrulanan Geliştirme Ortamı
 
 | Araç | Durum | Gerçek sürüm / konum |

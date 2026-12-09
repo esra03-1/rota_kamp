@@ -66,6 +66,34 @@ const String _ornekKatalogJson = '''
 ''';
 
 void main() {
+  testWidgets('sepet rozeti 99 uzerinde de toplam adedi tam gosterir', (
+    WidgetTester tester,
+  ) async {
+    final SepetYoneticisi sepet = SepetYoneticisi();
+    addTearDown(sepet.dispose);
+    final List<Urun> urunler = UrunVeriKaynagi.jsonMetnindenUrunleriCozumle(
+      _ornekKatalogJson,
+    );
+    for (int i = 0; i < 99; i++) {
+      sepet.sepeteEkle(urunler.first);
+    }
+    sepet.sepeteEkle(urunler.last);
+    await tester.pumpWidget(
+      RotaKampUygulamasi(
+        veriKaynagi: UrunVeriKaynagi(
+          assetBundle: _TestAssetBundle(_ornekKatalogJson),
+        ),
+        sepetYoneticisi: sepet,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('100'), findsOneWidget);
+    expect(find.text('99+'), findsNothing);
+    sepet.adetAzalt(urunler.first.id);
+    await tester.pump();
+    expect(find.text('99'), findsOneWidget);
+  });
+
   group('Route Arguments ve arama + kategori filtresi', () {
     testWidgets('gecerli Urun argumani detay ekranini acar', (
       WidgetTester tester,

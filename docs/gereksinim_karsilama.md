@@ -4,7 +4,7 @@ Aşağıdaki tablo, eğitim yönergesindeki maddelerin `rota_kamp` projesindeki 
 
 | Yönergedeki madde | Uygulamadaki karşılık | Doğrulama kanıtı |
 |---|---|---|
-| Flutter ve Dart | `rota_kamp/` Flutter projesi (`lib/`, `test/`, `android/`, `pubspec.yaml`, `pubspec.lock`) | **Doğrulandı.** `Flutter 3.50.2` / `Dart 3.14.2`, `flutter analyze` (0 sorun), `flutter test` (9/9), `flutter build apk --debug` başarılı. |
+| Flutter ve Dart | `rota_kamp/` Flutter projesi (`lib/`, `test/`, `android/`, `pubspec.yaml`, `pubspec.lock`) | **Doğrulandı.** `Flutter 3.50.2` / `Dart 3.14.2`, `flutter analyze` (0 sorun), `flutter test` (10/10), `flutter build apk --debug` başarılı. |
 | VS Code ve Android ortamı | `README.md` kurulum ve çalıştırma adımları | **Doğrulandı.** VS Code `1.149.0`, Android Studio `2026.2.3.6`, OpenJDK `21.0.8`, Android SDK 35/36 ve `emulator-5554` (Android 14 / API 34) ile doğrulandı. |
 | Ekstra paket yok | `pubspec.yaml` yalnızca `flutter` ve `flutter_test` (SDK) içerir; `cupertino_icons` ve `flutter_lints` kaldırıldı. | **Doğrulandı.** `flutter pub get` ile oluşan `pubspec.lock` ve 19 Dart dosyasında üçüncü taraf paket yok. |
 | Temel widget'lar | `Text`, `Container`, `Row`, `Column`, `Padding`, `Expanded`, `Card`, `FilledButton`, `OutlinedButton`, `TextButton`, `IconButton` | **Doğrulandı.** `lib/screens/` ve `lib/widgets/` dosyalarında ve çalışan Android uygulamasında doğrulandı. |
@@ -24,3 +24,7 @@ Aşağıdaki tablo, eğitim yönergesindeki maddelerin `rota_kamp` projesindeki 
 | README | `README.md` (proje adı, açıklama, `Flutter 3.50.2` / `Dart 3.14.2`, çalıştırma adımları, 6 ekran görüntüsü, doğrulanan kontroller) | **Doğrulandı.** |
 | Public GitHub URL | `https://github.com/esra03-1/rota_kamp` | **Doğrulandı.** Public depo ve anonim erişim doğrulandı. |
 | Ekran görüntüleri | `docs/screenshots/01_ana_sayfa.png` … `06_bos_sepet.png` | **Doğrulandı.** 6 gerçek Android emülatör görüntüsü oluşturuldu ve görsel olarak incelendi. |
+
+## Devralma denetimi — 9 Aralık 2026
+
+Yönergenin tüm beş sayfası yeniden okundu. Güncel kaynak kodu ve teslim kanıtları yukarıdaki maddelerle eşleştirildi. Son doğrulama: Flutter 3.50.2 / Dart 3.14.2, analiz sorunsuz, 10/10 test ve debug APK başarılı. Android 14 API 34 üzerinde arama/kategori, named route detay, sayısal sepet, simülasyon, çevrimdışı katalog ve 840×1600 / 1.35 yazı ölçeği kontrol edildi. Gerçek Windows telefon penceresinin görünürlüğü kullanıcı tarafından da doğrulandı. Ayrıntılı yeni kanıtlar [doğrulama kaydının devralma bölümünde](dogrulama.md) yer alır.
