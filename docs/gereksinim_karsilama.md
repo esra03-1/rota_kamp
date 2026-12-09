@@ -5,7 +5,7 @@ Aşağıdaki tablo, eğitim yönergesindeki maddelerin `rota_kamp` projesindeki 
 | Yönergedeki madde | Uygulamadaki karşılık | Doğrulama kanıtı |
 |---|---|---|
 | Flutter ve Dart | `rota_kamp/` Flutter projesi (`lib/`, `test/`, `android/`, `pubspec.yaml`, `pubspec.lock`) | **Doğrulandı.** `Flutter 3.50.2` / `Dart 3.14.2`, `flutter analyze` (0 sorun), `flutter test` (9/9), `flutter build apk --debug` başarılı. |
-| VS Code ve Android ortamı | `README.md` kurulum ve çalıştırma adımları | **Doğrulandı.** VS Code `1.149.0`, OpenJDK `21.0.8`, Android SDK 35/36 ve `emulator-5554` (Android 14 / API 34) ile çalıştırıldı. |
+| VS Code ve Android ortamı | `README.md` kurulum ve çalıştırma adımları | **Doğrulandı.** VS Code `1.149.0`, Android Studio `2026.2.3.6`, OpenJDK `21.0.8`, Android SDK 35/36 ve `emulator-5554` (Android 14 / API 34) ile doğrulandı. |
 | Ekstra paket yok | `pubspec.yaml` yalnızca `flutter` ve `flutter_test` (SDK) içerir; `cupertino_icons` ve `flutter_lints` kaldırıldı. | **Doğrulandı.** `flutter pub get` ile oluşan `pubspec.lock` ve 19 Dart dosyasında üçüncü taraf paket yok. |
 | Temel widget'lar | `Text`, `Container`, `Row`, `Column`, `Padding`, `Expanded`, `Card`, `FilledButton`, `OutlinedButton`, `TextButton`, `IconButton` | **Doğrulandı.** `lib/screens/` ve `lib/widgets/` dosyalarında ve çalışan Android uygulamasında doğrulandı. |
 | Stateless / Stateful | `UrunKarti`, `SepetIkonu`, `BosDurum`, `UrunDetaySayfasi`, `SepetSayfasi` (`StatelessWidget`); `RotaKampUygulamasi`, `AnaSayfa`, `UrunListesiSayfasi` (`StatefulWidget`) | **Doğrulandı.** Kaynak kodda açık ayrım mevcut. |

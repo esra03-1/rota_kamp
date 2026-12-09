@@ -9,12 +9,13 @@ Bu dosya, `rota_kamp` projesi üzerinde gerçek ortamda çalıştırılan araç,
 | Flutter SDK | Kurulu ve doğrulandı | `Flutter 3.50.2` (channel `stable`, revision `7ba05ddf9b`, `C:\dev\flutter`) |
 | Dart SDK | Kurulu ve doğrulandı | `Dart 3.14.2` (stable, Flutter ile gelen yerleşik SDK) |
 | Java JDK | Kurulu ve doğrulandı | OpenJDK `21.0.8` (`C:\Program Files\Android\openjdk\jdk-21.0.8`) |
+| Android Studio IDE | Kurulu ve doğrulandı | Android Studio `2026.2.3.6` (`AI-262.10968.63.2623.17128235`, `C:\Program Files\Android\Android Studio`, mevcut SDK yolu `C:\Users\esrag\AppData\Local\Android\Sdk`) |
 | Android SDK & Emulator | Kurulu ve doğrulandı | `C:\Users\esrag\AppData\Local\Android\Sdk` (`platform-tools`, `android-35`, `android-36`, `build-tools 35.0.0 & 36.0.0`, `emulator 37.3.10.0`, `system-images;android-34;google_apis;x86_64`) |
 | Android Sanal Cihaz | Çalışıyor ve doğrulandı | `rota_kamp_api34` — `sdk gphone64 x86 64` (`emulator-5554`, Pixel 6, Android 14 / API 34, `1080×2400`) |
 | Visual Studio Code | Kurulu | `1.149.0` (`C:\Users\esrag\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd`) |
 | Git / GitHub CLI | Kurulu ve oturum açık | `git` ve `gh` (`esra03-1` hesabı) |
 
-> Not: Android SDK bileşenleri Android Command-Line Tools (`sdkmanager` / `avdmanager` / `emulator`) üzerinden kurulmuştur; Android Studio masaüstü IDE uygulaması ayrıca kurulmamıştır. iOS derlemesi ve iOS testi yapılmamıştır.
+> Not: Android Studio Setup Wizard mevcut `C:\Users\esrag\AppData\Local\Android\Sdk` yolu korunarak tamamlanmış ve `flutter config --android-studio-dir="C:\Program Files\Android\Android Studio"` ile Flutter yapılandırmasına bağlanmıştır. iOS derlemesi ve iOS testi yapılmamıştır.
 
 ## 2. Otomatik Analiz, Test ve Derleme Kontrolleri
 

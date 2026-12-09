@@ -14,7 +14,7 @@ Rota Kamp, beş günlük temel Flutter eğitimi kapsamında geliştirilmiş çev
 - **Flutter SDK**: `3.50.2` (channel `stable`, revision `7ba05ddf9b`)
 - **Dart SDK**: `3.14.2` (stable, `windows_x64`)
 - **Doğrulanan Android cihaz / emülatör**: `sdk gphone64 x86 64` (`emulator-5554`, Pixel 6, Android 14 / API 34, `1080×2400`)
-- **Kontrol edilen araçlar**: Visual Studio Code `1.149.0`, OpenJDK `21.0.8`, Android SDK (`platform-tools`, `android-35`, `android-36`, `emulator`), Git, GitHub CLI.
+- **Kontrol edilen araçlar**: Visual Studio Code `1.149.0`, Android Studio `2026.2.3.6` (`C:\Program Files\Android\Android Studio`), OpenJDK `21.0.8`, Android SDK (`C:\Users\esrag\AppData\Local\Android\Sdk` — `platform-tools`, `android-35`, `android-36`, `emulator`), Git, GitHub CLI.
 
 ## Gereken Araçlar
 
