@@ -30,13 +30,16 @@ class UrunDetaySayfasi extends StatelessWidget {
       return;
     }
 
+    final NavigatorState navigator = Navigator.of(context);
     messenger.showSnackBar(
       SnackBar(
         content: Text('${urun.ad} sepete eklendi.'),
         action: SnackBarAction(
           label: 'Sepete git',
           onPressed: () {
-            Navigator.pushNamed(context, RotaAdlari.sepet);
+            if (navigator.mounted) {
+              navigator.pushNamed<void>(RotaAdlari.sepet);
+            }
           },
         ),
       ),
